@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+   
+   <style>
+    body{
+        font-family: Arial, Helvetica, sans-serif;
+        background:rgb(112, 148, 112);
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        display: flex;
+        margin: 0;
+        color: #fff;
+    }
+    #player{
+        background: rgb(146, 145, 82);
+        border-radius: 20px;
+        width: 320px;
+        text-align: center;
+        padding: 25px;
+        box-shadow: 0 6px 15px (0,0,0,0.3);
+    }
+    #progress{
+        margin-top: 15px;
+        cursor: pointer;
+        width: 100%;
+    }
+    #title{
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+    button {
+        font-size: 16px;
+        background: rgb(67, 66, 4);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        margin: 12px 18px;
+        padding: 10px 5px;
+        transition: 0.3s;
+        cursor: pointer;
+
+    }
+  </style>
+</head>
+<body>
+    <div id="player">
+        <h2 id="title">Song Title</h2>
+        <audio id="audio"></audio>
+      
+       <div>
+        <button id="prev">Preview</button>
+        <button id="Pause">Pause</button>
+        <button id="Next">Next</button>
+        <input type="range" id="progress" value="0"step = "1">
+
+       </div>
+  
+  
+      </div>
+    <script>
+        const songs = [
+            {title:"song 1",src:"https://youtu.be/WpBn9w-Js_c?si=lPZwgwT69nYd9kt3"},
+            {title:"song 2",src:"https://youtu.be/sUf2PtEZris?si=O2zNBvORChuVLwa-"},
+            {title:"song 3",src:"https://youtu.be/nRewOdmCBv8?si=fCuup7aFfVd3KRu0"}
+      
+      ];
+        let currentsong = 0 ;
+
+        const audio = document.getElementById("audio");
+        const title = document.getElementById("title");
+        const prevBtn = document.getElementById("preview");
+        const playBtn = document.getElementById("play");
+        const NextBTn = document.getElementById("Next");
+        const progress = document.getElementById(" progress")
+      
+        function loadSon(index){
+            title.textcontent = songs[index].title;
+            audio.src = song[index].src;
+        }
+
+       function playsong() {
+         audio.play();
+         playBtn.textcontent = "⏸ Pause"
+       }
+
+       function pauseSong(){
+        audio.pause();
+        playBtn.textcontent = "▶️ Play"
+       }
+       
+    playBtn.addEventListener("click",() => {
+        if (audio,paused){
+            playSong();
+        }else{pauseSong();
+
+        }
+    })
+    prevBtn.addEventListener("click",() => {
+      currentsong = (currentsong - 1 + songs.length)% song.length;
+      loadSong(currentSong);
+      playSong();
+    });
+
+  nextBtn.addEventListener("click",() => {
+      currentsong = (currentsong + 1 + songs.length)% song.length;
+      loadSong(currentSong);
+      playSong();
+    });
+
+    audio.addEventListener("timeupdate",() =>{
+        progress.value = audio.currentTime;
+        progree.max = audio.duration;
+    })
+    
+    progress.addEventListener("input",() => {
+        audio.currentTime = progress.value;
+    });
+  
+  
+   progress.addEventListener("input", () => {
+      audio.currentTime = progress.value;
+    });
+
+    // Start with first song
+    loadSong(currentSong)
+
+
+
+
+
+
+
+
+    
+
+
+
+   
+    
+
+
+
+
+
+
+
+
+
+
+    </script>
+</body>
+</html
